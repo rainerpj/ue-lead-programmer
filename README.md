@@ -28,6 +28,10 @@ This repository is public and can be cloned without repository membership.
 
 Code review is included in this skill. The implementation self-review gate and requested review workflow share the bundled review checklist; no companion skill is required. Use `$ue-lead-programmer` for either implementation or review. A review-only request does not authorize fixes.
 
+## Optional Blueprint tooling
+
+Scripted graph editing and background Blueprint Assist formatting route through the separate `blueprint-workbench` skill when installed alongside this skill. Its companion tool is [Unreal Blueprint Workbench](https://github.com/rainerpj/unreal-blueprint-workbench). The tool, bridge, and third-party Blueprint Assist are separate installations; this repository does not bundle them. Verify the current checkout, target project, and engine compatibility before use. Missing bridge support is not permission to switch to UI automation.
+
 ## Delivery gates
 
 Use the smallest workflow appropriate to the change. Substantial cross-module, lifecycle, serialization, or asset-contract changes use the full module workflow; routine fixes and documentation edits use proportionate checks.

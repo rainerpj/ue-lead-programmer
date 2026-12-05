@@ -120,6 +120,16 @@ Record a few decisive evidence points in the existing coverage record: actual co
 
 ## Performance and unnecessary complexity
 
+### Blueprint pin types, casts, and validity
+
+Apply during authoring, correctness review, and the separate necessity pass for Blueprint graphs and executable handoffs. Limit inspection to the affected call chains and equivalent in-scope callers, not an unrelated project-wide audit.
+
+1. Establish the actual static output-pin type after class selection and pin connections for object-producing nodes such as Get Component by Class, Spawn Actor, and Create Widget. Use saved-pin/editor evidence or the target-version reflection and node type-resolution rules; do not infer a generic return type from the node name or a C++ return declaration alone. A dynamic class input may retain a base output type. Mark unresolved pin types as an evidence gap instead of inserting a speculative Cast.
+2. Inspect each Cast and Is Valid in these chains. Identify the producer, its type/nullability guarantees, any intervening lifetime-changing operation, the remaining failure being checked, and what necessary behavior would be lost if the node were removed. If the input pin is already the cast target type or its subclass, do not cast it to that same type or an ancestor. Decide separately whether Is Valid is needed for a failed lookup, destruction, or another concrete lifetime risk. Preserve a downcast from a genuinely broader static type when the consumer requires it; static type alone does not guarantee object validity.
+3. For example, when Get Component by Class with a selected component class has a verified output pin of that component type, use that output directly and retain Is Valid if the component may be absent. Do not add Cast To that same component class. This example is conditional on the actual pin type, not a blanket ban on casts after component lookup.
+4. When a redundant cast or validity check is found, inspect the same acquisition/use pattern in sibling functions and representative callers within scope. Recheck both success and failure wiring after an authorized fix; in review-only work, report the equivalent locations without editing them.
+5. In the existing compact review coverage record, name the chains actually inspected and the decisive type/lifetime evidence, plus why checks were removed or retained. A short grouped explanation is sufficient; do not create a separate mandatory per-node report. Do not claim the whole scope passed a necessity review if only one example or node-name search was checked.
+
 ### Initialization, state writes, and guards
 
 Apply to code, Blueprint graphs, and executable handoff instructions in the agreed review scope. Trace each Clear/Reset, Set/assignment, and conditional check in execution order:
